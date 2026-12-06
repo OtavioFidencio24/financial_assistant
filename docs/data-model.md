@@ -71,6 +71,7 @@ An account represents one source of statements of a user, such as a Nubank check
 |---|---|
 | ID Category | Identifier of the category. |
 | Name | Name of the category. |
+| Kind | Behavior of the category: Expense, Income, or Investment. Defines where the amounts of this category are counted. |
 
 Decisions:
 
@@ -78,6 +79,22 @@ Decisions:
 - Transactions that cannot be identified receive a neutral category ("Uncategorized"), so every transaction has a category and totals remain consistent.
 - The user can correct a category manually.
 - To categorize, the app uses the category provided by the bank when it exists (translated to our own list) and, when it does not, recognizes the normalized description by keywords.
+
+ **Initial categories:**
+
+- **Expense:** Supermarket, Restaurants, Delivery, Household bills (rent, electricity, water, and similar), Vehicle, Ride apps (Uber/99), Health, Entertainment, Subscriptions, Credit card interest, Payments to people.
+- **Income:** Salary, Received in general (PIX received without an identifiable reason), Yields.
+- **Investment:** Investments.
+- **Neutral:** Uncategorized. Its behavior follows the direction of the value: an outflow counts as expense and an inflow counts as income.
+
+**Totals:**
+
+- The spending total includes only categories of kind Expense.
+- The income total includes only categories of kind Income.
+- Investments are shown in a separate block, outside the income and expense totals. Applications and redemptions both go to the Investments category, and the block shows the net amount for the period.
+- Internal transfers are not categories: they are handled by the transfer status (section 4) and stay out of all totals.
+
+**Assumption for the MVP:** a redemption is treated entirely as the return of the user's own money, because statements may show only the total redeemed. The "Yields" category is used only when the statement shows the yield as its own line. This must be validated with real statements that contain redemptions.
 
 ## 3. Person-to-Person Transfers and Establishments
 
@@ -122,4 +139,5 @@ Meeting the conditions is not always enough. Two unrelated PIX transactions of t
 
 ## 5. Open Points
 
-- Credit card installments (for example, 3/10) and how they appear in the model.
+- Mapping from each bank's categories to ours.
+- Validate, with real statements, whether redemptions and yields appear as separate lines.
