@@ -93,7 +93,9 @@ Two transactions can form an internal transfer pair when all conditions are met:
 - They belong to **different accounts of the same user**.
 - The values are **equal with opposite signs** (one outflow and one inflow).
 - The types are **compatible**: for example, "PIX sent" with "PIX received", or "credit card bill payment" with "payment received".
-- The dates are **close** (a small tolerance of days is allowed).
+- The dates are **close**, within a tolerance that depends on the type of transfer:
+  - **PIX and other transfers:** up to **1 day** of difference. PIX is settled instantly, but the dates in the two statements can differ because of scheduled PIX, transactions close to midnight, or time zone conversions.
+  - **Credit card bill payments:** up to **4 days** of difference. A bill paid directly from the account is settled instantly, but a bill paid by boleto can take until the next business day, which can mean up to 3 days over a weekend and up to 4 days when there is a holiday.
 
 Example: PIX sent of R$ 50 on 03/12/2026 and PIX received of R$ 50 on 03/12/2026 can form a pair.
 Example: credit card bill payment of R$ 2,000 on 04/12/2026 and payment received of R$ 2,000 on 04/12/2026 can form a pair.
