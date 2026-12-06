@@ -57,6 +57,8 @@ An account represents one source of statements of a user, such as a Nubank check
 | Paired Transaction ID | Filled only when the transaction is part of an internal transfer pair (see section 4). |
 | Transfer Status | Not a transfer, pending confirmation, or confirmed (see section 4). |
 
+**Monetary values:** the `Value` field is stored as an exact decimal, using `BigDecimal` in Java and `NUMERIC` in PostgreSQL. Floating-point types (`float` and `double`) are not used, because they cannot represent some decimal values exactly and the errors accumulate when summing many transactions. Integer cents were considered as an alternative, but exact decimals were chosen because they fit the Java + PostgreSQL stack, keep values readable directly in the database, and make debugging easier. Division and percentage calculations must explicitly define the rounding mode.
+
 **Duplicate rule:** the combination of **ID Account + ID Bank Transaction** must be unique. Importing the same statement twice, or the same transaction in different formats (CSV and OFX), must not create duplicates.
 
 ### 2.4. Category
@@ -114,7 +116,6 @@ Meeting the conditions is not always enough. Two unrelated PIX transactions of t
 
 ## 5. Open Points
 
-- How the value is stored (for example, in cents as an integer, to avoid rounding errors).
 - Tolerance of days to consider two dates close.
 - Initial list of categories and the mapping from each bank's categories to ours.
 - Credit card installments (for example, 3/10) and how they appear in the model.
