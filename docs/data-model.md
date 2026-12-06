@@ -56,8 +56,12 @@ An account represents one source of statements of a user, such as a Nubank check
 | Type | Type of the transaction (for example: purchase, PIX sent, PIX received, credit card bill payment). |
 | Paired Transaction ID | Filled only when the transaction is part of an internal transfer pair (see section 4). |
 | Transfer Status | Not a transfer, pending confirmation, or confirmed (see section 4). |
+| Installment Number | Number of the installment (for example, 3 in "3 of 12"). Empty when the purchase is not installment-based. |
+| Installment Total | Total number of installments (for example, 12 in "3 of 12"). Empty when the purchase is not installment-based. |
 
 **Monetary values:** the `Value` field is stored as an exact decimal, using `BigDecimal` in Java and `NUMERIC` in PostgreSQL. Floating-point types (`float` and `double`) are not used, because they cannot represent some decimal values exactly and the errors accumulate when summing many transactions. Integer cents were considered as an alternative, but exact decimals were chosen because they fit the Java + PostgreSQL stack, keep values readable directly in the database, and make debugging easier. Division and percentage calculations must explicitly define the rounding mode.
+
+**Installments:** each installment is stored as its own transaction, with the value charged in that statement (cash basis: spending is counted in the month it is charged, not on the date of the purchase). The installment number and total are also stored. This information is kept because it is needed to project future commitments (upcoming bills and end-of-month projections), and it cannot be recovered later, since original statement files are discarded after processing (ADR-001).
 
 **Duplicate rule:** the combination of **ID Account + ID Bank Transaction** must be unique. Importing the same statement twice, or the same transaction in different formats (CSV and OFX), must not create duplicates.
 
@@ -118,6 +122,4 @@ Meeting the conditions is not always enough. Two unrelated PIX transactions of t
 
 ## 5. Open Points
 
-- Tolerance of days to consider two dates close.
-- Initial list of categories and the mapping from each bank's categories to ours.
 - Credit card installments (for example, 3/10) and how they appear in the model.
