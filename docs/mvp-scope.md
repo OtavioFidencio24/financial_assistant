@@ -1,7 +1,7 @@
 # MVP Scope
 
 - **Project:** Financial Assistant
-- **Status:** Draft for review
+- **Status:** Approved for question 2; remaining questions pending
 - **Last updated:** 2026-12-07
 - **Related:** [Data Model](data-model.md), [ADR-001: Server-First Architecture](adr/ADR-001-server-first-architecture.md)
 
