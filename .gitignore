@@ -23,7 +23,8 @@
 hs_err_pid*
 replay_pid*
 
-* Sensible Data
+# Sensitive Data #
 samples/private
 .env
 *.ofx
+.DS_Store
