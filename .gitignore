@@ -28,3 +28,4 @@ samples/private
 .env
 *.ofx
 .DS_Store
+.idea/
