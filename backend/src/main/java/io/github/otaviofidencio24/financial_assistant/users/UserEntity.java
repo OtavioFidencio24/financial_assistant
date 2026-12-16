@@ -18,7 +18,6 @@ import java.util.UUID;
 public class UserEntity {
 
     @UuidGenerator
-    @GeneratedValue(strategy = GenerationType.UUID)
     @Id
     private UUID id;
 
@@ -26,12 +25,12 @@ public class UserEntity {
     private  String email;
 
     @Column(nullable = false)
-    private String password;
+    private String password; // password need to add hash
 
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
-    private Instant created_at;
+    private Instant createdAt;
 
     @Column(nullable = false)
-    private boolean majority_confirmation;
+    private boolean majorityConfirmation;
 }
